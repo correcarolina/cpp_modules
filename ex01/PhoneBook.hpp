@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:41:11 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/11/05 13:12:32 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:05:30 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ class	PhoneBook
 		int			counter;
 		int			index;
 		std::string	getInput(const std::string prompt);
+		std::string getInputNumber(void);
 	
 	public:
 		PhoneBook(void);

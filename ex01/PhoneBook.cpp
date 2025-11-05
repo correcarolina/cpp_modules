@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:41:02 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/11/05 12:43:55 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/11/05 18:53:08 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 //default constructor
 PhoneBook::PhoneBook() : counter(0), index(0) 
 {
-	std::cout << "\033[0;94mHello from your new crappy phonebook\033[0m\nYou \
-can add up to 8 contacts" << std::endl; 
+	std::cout << BLUE << "Hello from your new crappy phonebook\n" << RESET 
+	<< "You can add up to 8 contacts" << std::endl; 
 }
 //contacts[8] are default-constructed automatically, all is set to 0
 
@@ -24,6 +24,43 @@ can add up to 8 contacts" << std::endl;
 PhoneBook::~PhoneBook()
 {
 	std::cout << BLUE << "Bye from your crappy phonebook" << RESET << std::endl;
+}
+
+static bool isValidNumber(const std::string &str)
+{
+	for (size_t i = 0; i < str.length(); i++)
+	{
+		if (!std::isdigit(str[i]))
+			return false;
+	}
+	return !str.empty();
+}
+
+std::string PhoneBook::getInputNumber(void)
+{
+	std::string input;
+
+	while (true)
+	{
+		std::cout << "Phone number: ";
+		if (!std::getline(std::cin, input))
+		{
+			std::cout << "\nEOF detected, exiting phonebook.\n";
+			exit(0);
+		}
+
+		if (input.empty())
+		{
+			std::cout << "Please fill the field.\n";
+			continue;
+		}
+		if (!isValidNumber(input))
+		{
+			std::cout << "Invalid phone number, use digits only.\n";
+			continue;
+		}
+		return input; // valid number
+	}
 }
 
 std::string	PhoneBook::getInput(const std::string prompt)
@@ -55,12 +92,12 @@ void PhoneBook::addContact()
 	contact.setFirstName(getInput("First name: "));
 	contact.setLastName(getInput("Last name: "));
 	contact.setNickname(getInput("Nickname: "));
-	contact.setPhoneNumber(getInput("Phone number: "));
+	contact.setPhoneNumber(getInputNumber());
 	contact.setDarkestSecret(getInput("Darkest secret: "));
 	contacts[index % 8] = contact;
 	index++;
 	if (counter < 8)
-    	counter++;
+		counter++;
 }
 
 int		PhoneBook::getCounter(void) const
@@ -78,7 +115,8 @@ static void	print_camp(std::string camp)
 
 void	PhoneBook::printPhoneBookTable(void)
 {
-	std::cout << "\033[0;94m     Index|First Name| Last Name|  Nickname\033[0m" << std::endl;
+	std::cout << BLUE << "     Index|First Name| Last Name|  Nickname" 
+	<< RESET << std::endl;
 	for (int i = 0; i < getCounter(); i++)
 	{
 		std::cout << std::setw(10) << i;
@@ -107,8 +145,8 @@ void PhoneBook::searchContact(void)
 			std::cout << "\nEOF detected, exiting phonebook.\n";
 			exit(0);	
 		}
-		std::stringstream ss(input);
-		if (!(ss >> index) || !(ss.eof())) 
+		std::stringstream ss(input);//serve per fare l'atoi, ss e uno stream come sdtin o stdout, e si puo manipolare
+		if (!(ss >> index) || !(ss.eof())) //mettendo l'input di ss in index(int) lo converte in int
 		{
 			std::cout << "Invalid input (not a number)\n";
 			continue;
