@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 12:32:57 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/11/21 19:49:07 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/11/22 18:34:25 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ ScavTrap::ScavTrap() : ClapTrap()
 	std::cout << BLUE << "ScavTrap" << RESET << " default constructor called" << std::endl;
 }
 
-ScavTrap::ScavTrap(const std::string& _name) : ClapTrap(_name)
+ScavTrap::ScavTrap(const std::string& name_) : ClapTrap(name_)
 {
 	hitPoints = 100;
 	energyPoints = 50;

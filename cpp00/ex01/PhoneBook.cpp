@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:41:02 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/11/05 18:53:08 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/11/16 17:22:46 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,10 +115,11 @@ static void	print_camp(std::string camp)
 
 void	PhoneBook::printPhoneBookTable(void)
 {
-	std::cout << BLUE << "     Index|First Name| Last Name|  Nickname" 
+	std::cout << BLUE << "|     Index|First Name| Last Name|  Nickname|" 
 	<< RESET << std::endl;
 	for (int i = 0; i < getCounter(); i++)
 	{
+		std::cout << BLUE << "|" << RESET;
 		std::cout << std::setw(10) << i;
 		std::cout << BLUE << "|" << RESET;
 		print_camp(contacts[i].getFirstName());
@@ -126,6 +127,7 @@ void	PhoneBook::printPhoneBookTable(void)
 		print_camp(contacts[i].getLastName());
 		std::cout << BLUE << "|" << RESET;
 		print_camp(contacts[i].getNickname());
+		std::cout << BLUE << "|" << RESET;
 		std::cout << std::endl;
 	}
 }
