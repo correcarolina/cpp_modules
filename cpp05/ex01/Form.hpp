@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 13:05:08 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/05 20:00:14 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/12/09 09:39:42 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,10 @@ class Form
 		Form& operator=(const Form& other);
 		
 		//getters
-		std::string	getName() const;
-		int			getGradeToSign() const;
-		int			getGradeToExecute() const;
-		bool		getIsSigned() const;
+		const std::string&	getName() const;
+		int					getGradeToSign() const;
+		int					getGradeToExecute() const;
+		bool				getIsSigned() const;
 
 		//member function
 		void	beSigned(const Bureaucrat& bureaucrat);
@@ -57,7 +57,7 @@ class Form
 				virtual const char *what() const throw();
 		};
 		
-		class	AlredySignedException : public std::exception
+		class	AlreadySignedException : public std::exception
 		{
 			public:
 				virtual const char *what() const throw();

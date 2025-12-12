@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 12:56:35 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/05 11:24:29 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/12/09 09:43:42 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ public:
 	Bureaucrat&	operator=(const Bureaucrat& other);
 	
 	//===============GETTERS===================
-	std::string	getName() const;
-	int			getGrade() const;
+	const std::string&	getName() const;//reference perche e inutile copiaer la stringa
+	int					getGrade() const;//copia perche int e piccolo, non importa sse si copia
 	//=============GRADE MODIFIERS=============
 	void		incrementGrade();
 	void		decrementGrade();

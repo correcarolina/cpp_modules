@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 12:56:56 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/05 20:03:51 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/12/09 10:15:16 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,25 +26,33 @@ int	main(void)
 	std::cout << mario << std::endl;
 	std::cout << a1 << std::endl;
 	std::cout << a2 << std::endl;
+	std::cout << "creating Toad ..." << std::endl;
+	Bureaucrat	toad("Toad", 1);
+	std::cout << toad << std::endl;
+	std::cout << "decrementing Toad ..." << std::endl;
+	toad.decrementGrade();
+	std::cout << toad << std::endl;
+	mario.signForm(a1);
+	std::cout << a1 << std::endl;
+	mario.signForm(a1);
+	luigi.signForm(a2);
 	
 	try
 	{
-		std::cout << "creating Toad ..." << std::endl;
-		Bureaucrat	toad("Toad", 1);
-		std::cout << toad << std::endl;
-		std::cout << "decrementing Toad ..." << std::endl;
-		toad.decrementGrade();
-		std::cout << toad << std::endl;
-		mario.signForm(a1);
-		std::cout << a1 << std::endl;
-		mario.signForm(a1);
-		luigi.signForm(a2);
-		// std::cout << "creating Peach ..." << std::endl;
-		// Bureaucrat	peach("Peach", 0);
-		// std::cout << peach << std::endl;
-		// std::cout << "decrementing Luigi ..." << std::endl;
-		// luigi.decrementGrade();
-		// std::cout << luigi << std::endl;
+		std::cout << "creating Peach ..." << std::endl;
+		Bureaucrat	peach("Peach", 0);
+		std::cout << peach << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
+	
+	try
+	{
+		std::cout << "decrementing Luigi ..." << std::endl;
+		luigi.decrementGrade();
+		std::cout << luigi << std::endl;
 	}
 	catch(const std::exception& e)
 	{

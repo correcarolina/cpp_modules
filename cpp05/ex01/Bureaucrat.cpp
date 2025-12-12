@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 12:56:41 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/05 19:31:56 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/12/09 09:41:31 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ Bureaucrat::Bureaucrat(const std::string& name, int grade) : name(name), grade(g
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat& other) : 
-	name(other.getName()), grade(other.getGrade()) {}
+	name(other.name), grade(other.grade) {}
 
 Bureaucrat::~Bureaucrat(){}
 
@@ -32,12 +32,12 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat& other)
 {
 	if (this != &other)
 	{
-		grade = other.getGrade();
+		grade = other.grade;
 	}
 	return (*this);
 }
 
-std::string Bureaucrat::getName() const
+const std::string &Bureaucrat::getName() const
 {
 	return (name);
 }
@@ -84,10 +84,10 @@ void	Bureaucrat::signForm(Form &form)
 	try
 	{
 		form.beSigned(*this);
-		std::cout << name << " signs form " << form.getName() << std::endl;
+		std::cout << name << " signed form " << form.getName() << std::endl;
 	}
 	catch (std::exception &e)
 	{
-		std::cout << name << " can't sign form " << form.getName() << " because: " << e.what() << std::endl;
+		std::cout << name << " couldn't sign form " << form.getName() << " because: " << e.what() << std::endl;
 	}
 }

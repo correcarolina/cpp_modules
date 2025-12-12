@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 12:56:41 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/05 11:25:05 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/12/09 09:44:47 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ Bureaucrat::Bureaucrat(const std::string& name, int grade) : name(name), grade(g
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat& other) : 
-	name(other.getName()), grade(other.getGrade()) {}
+	name(other.name), grade(other.grade) {}
 
 Bureaucrat::~Bureaucrat(){}
 
@@ -31,12 +31,12 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat& other)
 {
 	if (this != &other)
 	{
-		grade = other.getGrade();
+		grade = other.grade;
 	}
 	return (*this);
 }
 
-std::string Bureaucrat::getName() const
+const std::string &Bureaucrat::getName() const
 {
 	return (name);
 }

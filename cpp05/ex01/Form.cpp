@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 13:04:58 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/05 20:03:01 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/12/09 12:30:30 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,19 @@
 Form::Form() : name(""), isSigned(false), gradeToSign(1), gradeToExecute(1) {}
 
 Form::Form(const std::string& name, const int gToSign, const int gToExecute) : 
-	name(name), isSigned(false), gradeToSign(gToSign), gradeToExecute(gToExecute) {}
+	name(name), isSigned(false), gradeToSign(gToSign), gradeToExecute(gToExecute)
+	{
+		if (gradeToSign < 1 || gradeToExecute < 1)
+			throw GradeTooHighException();
+		if (gradeToSign > 150 || gradeToExecute > 150)
+			throw GradeTooLowException();
+	}
 
 Form::Form(const Form& other) : 
-	name(other.getName()), 
-	isSigned(other.getIsSigned()), 
-	gradeToSign(other.getGradeToSign()), 
-	gradeToExecute(other.getGradeToExecute()) {}
+	name(other.name), 
+	isSigned(other.isSigned), 
+	gradeToSign(other.gradeToSign), 
+	gradeToExecute(other.gradeToExecute) {}
 
 Form::~Form() {}
 
@@ -30,12 +36,12 @@ Form	&Form::operator=(const Form& other)
 {
 	if (this != &other)
 	{
-		isSigned = other.getIsSigned();
+		isSigned = other.isSigned;
 	}
 	return (*this);
 }
 
-std::string	Form::getName() const
+const std::string	&Form::getName() const
 {
 	return (name);
 }
@@ -58,7 +64,7 @@ bool	Form::getIsSigned() const
 void	Form::beSigned(const Bureaucrat& bureaucrat)
 {
 	if (isSigned)
-		throw Form::AlredySignedException();
+		throw Form::AlreadySignedException();
 	else
 	{
 		if (bureaucrat.getGrade() <= gradeToSign)
@@ -72,7 +78,7 @@ const char *Form::GradeTooHighException::what() const throw()
 {
 	return ("Grade is too high");
 }
-const char *Form::AlredySignedException::what() const throw()
+const char *Form::AlreadySignedException::what() const throw()
 {
 	return ("This form is already signed and cannot be signed again");
 }

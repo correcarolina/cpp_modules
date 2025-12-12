@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 12:56:35 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/05 13:43:18 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/12/09 09:42:15 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ class Bureaucrat
 		Bureaucrat&	operator=(const Bureaucrat& other);
 		
 		//getters
-		std::string	getName() const;
-		int			getGrade() const;
+		const std::string&	getName() const;
+		int					getGrade() const;
 		
 		//setters
 		void		incrementGrade();
