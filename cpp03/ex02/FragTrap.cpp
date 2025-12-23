@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 18:07:27 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/11/22 19:12:03 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/11/22 20:19:36 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ FragTrap::FragTrap() : ClapTrap()
 	<< "default constructor called" << std::endl;
 }
 
-FragTrap::FragTrap(const std::string& name_) : ClapTrap(name_)
+FragTrap::FragTrap(const std::string& name) : ClapTrap(name)
 {
 	hitPoints = 100;
 	energyPoints = 100;

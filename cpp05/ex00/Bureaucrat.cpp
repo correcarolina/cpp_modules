@@ -16,6 +16,8 @@ Bureaucrat::Bureaucrat() : name(""), grade(150) {}
 
 Bureaucrat::Bureaucrat(const std::string& name, int grade) : name(name), grade(grade)
 {
+	std::cout << "calling parametric constructor for bureaucrat " 
+	<< name << ", grade " << grade << std::endl;
 	if (grade < 1)
 		throw GradeTooHighException();
 	if (grade > 150)

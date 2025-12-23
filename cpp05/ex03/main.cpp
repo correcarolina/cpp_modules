@@ -43,6 +43,8 @@ int	main(void)
 		std::cerr << e.what() << std::endl;
 	}
 	
+	std::cout << std::endl << MAGENTA << marvin << RESET << std::endl;
+	
 	std::cout << LIGHT_YELLOW << "\npresident\n" << RESET << *president << std::endl;
 	marvin.signForm(*president);
 	marvin.executeForm(*president);

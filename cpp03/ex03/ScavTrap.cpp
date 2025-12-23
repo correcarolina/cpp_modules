@@ -1,0 +1,75 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ScavTrap.cpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/20 12:32:57 by cacorrea          #+#    #+#             */
+/*   Updated: 2025/11/24 12:46:38 by cacorrea         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ScavTrap.hpp"
+
+ScavTrap::ScavTrap() : ClapTrap()
+{
+	hitPoints = 100;
+	energyPoints = 50;
+	attackDamage = 20;
+	std::cout << BLUE << "ScavTrap" << RESET 
+	<< " default constructor called" << std::endl;
+}
+
+ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
+{
+	hitPoints = 100;
+	energyPoints = 50;
+	attackDamage = 20;
+	std::cout << BLUE << "ScavTrap" << RESET 
+	<< " parametrized constructor called for "
+	<< name << std::endl;
+}
+
+ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap (other)
+{
+	std::cout << BLUE << "ScavTrap" << RESET 
+	<< " copy constructor called for " << name << std::endl;
+}
+
+ScavTrap::~ScavTrap()
+{
+	std::cout << "Destructor called for " << BLUE 
+	<< "ScavTrap " << RESET << name << std::endl;
+}
+
+ScavTrap& ScavTrap::operator=(const ScavTrap& other)
+{
+	if (this != &other)
+	{
+		ClapTrap::operator=(other);
+	}
+	std::cout << "Copy assignment operator called for " << BLUE 
+	<< "ScavTrap " << RESET << name << std::endl;
+	return (*this);
+}
+
+void	ScavTrap::attack(const std::string& target)
+{
+	if (energyPoints > 0 && hitPoints > 0)
+	{
+		energyPoints--;
+		std::cout << BLUE << name << RESET << " attacks " << target 
+		<< " causing " <<  attackDamage << " points of damage!" << std::endl;
+		return ;
+	}
+	std::cout << BLUE << name << RESET 
+	<<  " has not enough points to attack " 
+	<< target << std::endl;
+}
+
+void	ScavTrap::guardGate()
+{
+	std::cout << BLUE << "ScavTrap " << RESET << name 
+	<< " is now in Gate keeper mode" << std::endl;
+}

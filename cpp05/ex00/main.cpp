@@ -22,19 +22,17 @@ int	main(void)
 	std::cout << "incrementing Mario ..." << std::endl;
 	mario.incrementGrade();
 	std::cout << mario << std::endl;
+	std::cout << "creating Toad ..." << std::endl;
+	Bureaucrat	toad("Toad", 1);
+	std::cout << toad << std::endl;
 
+	std::cout << std::endl;
 	
 	try
 	{
-		std::cout << "creating Toad ..." << std::endl;
-		Bureaucrat	toad("Toad", 1);
-		std::cout << toad << std::endl;
 		std::cout << "decrementing Toad ..." << std::endl;
 		toad.decrementGrade();
 		std::cout << toad << std::endl;
-		// std::cout << "creating Peach ..." << std::endl;
-		// Bureaucrat	peach("Peach", 0);
-		// std::cout << peach << std::endl;
 		std::cout << "decrementing Luigi ..." << std::endl;
 		luigi.decrementGrade();
 		std::cout << luigi << std::endl;
@@ -43,6 +41,47 @@ int	main(void)
 	{
 		std::cerr << e.what() << std::endl;
 	}
+	
+	std::cout << std::endl;
+	
+	try
+	{
+		Bureaucrat	peach("Peach", 0);
+		std::cout << peach << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+	
+	std::cout << std::endl;
+	
+	try
+	{
+		Bureaucrat	peach("Peach", 0);
+		std::cout << peach << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+	
+	std::cout << std::endl;
+	
+	try
+	{
+		std::cout << "incrementing Toad ..." << std::endl;
+		toad.incrementGrade();
+		std::cout << toad << std::endl;
+		std::cout << "incrementing Toad ..." << std::endl;
+		toad.incrementGrade();
+		std::cout << toad << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+	
 	std::cout << "bye!!" << std::endl;
 	return (0);
 }

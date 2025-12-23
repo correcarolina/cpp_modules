@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 17:22:19 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/11/22 19:33:03 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/11/22 20:19:36 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ class ClapTrap
 
 	public:
 		ClapTrap();
-		ClapTrap(const std::string& name_);
+		ClapTrap(const std::string& name);
 		ClapTrap(const ClapTrap& other);
 		~ClapTrap();
 		

@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 17:21:44 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/11/21 18:23:49 by cacorrea         ###   ########.fr       */
+/*   Updated: 2025/11/22 20:19:36 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ ClapTrap::ClapTrap(void)
 	attackDamage = 0;
 }
 
-ClapTrap::ClapTrap(const std::string& name_)
-	:name(name_), hitPoints(10), energyPoints(10), attackDamage(0)
+ClapTrap::ClapTrap(const std::string& name)
+	:name(name), hitPoints(10), energyPoints(10), attackDamage(0)
 {
 	std::cout << "Parametrized constructor called for " << name << std::endl;
 }
