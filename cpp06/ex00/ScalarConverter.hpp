@@ -15,11 +15,9 @@
 
 # include <iostream>
 # include <string>
-# include <stdexcept>
-# include <iomanip>
-# include <sstream>//per tirare fuori un int da una stringa
-# include <cctype>
-# include <cstdlib>
+# include <iomanip>//fixed, setprecision
+# include <cctype>//isdigit
+# include <cstdlib>//strtol, strtof, strtod
 # include <climits>
 
 enum lType

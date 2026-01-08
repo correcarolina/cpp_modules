@@ -20,6 +20,7 @@ atoi / atof
 strtol
 strtof
 strtod
+sconsigliato usare ss stream per estrarre i numeri perche mancano alcuni controlli
 
 Printing "impossible" for invalid conversions
 Printing "Non displayable" for non-printable chars
@@ -103,10 +104,10 @@ lType	ScalarConverter::getType(const std::string &input)
 
 lType	ScalarConverter::getNumericType(const std::string &input)
 {
-	size_t i = 0;
-	int dot = 0;
-	bool hasFinalF = false;
-	size_t last = input.length() - 1;
+	size_t	i = 0;
+	int		dot = 0;
+	bool	hasFinalF = false;
+	size_t	last = input.length() - 1;
 	if (input[i] == '+' || input[i] == '-')
 		i++;
 	for (size_t j = i; j <= last; ++j)
@@ -158,12 +159,12 @@ void	ScalarConverter::printInt(const long i)
 
 void	ScalarConverter::convertFromChar(const std::string &input)
 {
-	std::cout << "char: ";
+	std::cout << "char:   ";
 	if (std::isprint(input[0]))
 		std::cout << "'" << input[0] << "'" << std::endl;
 	else
         std::cout << "Non displayable" << std::endl;
-	std::cout << "int: " << static_cast<int>(input[0]) << std::endl;
+	std::cout << "int:    " << static_cast<int>(input[0]) << std::endl;
 	printFloat(static_cast<float>(input[0]));
 	printDouble(static_cast<double>(input[0]));
 }
@@ -274,7 +275,7 @@ void ScalarConverter::convert(const std::string &input)
 		case DOUBLE:
 			convertFromDouble(input);
 			break;
-		default:
+		default://case INVALID
 			printInvalid();
 			break;
 	}
