@@ -10,11 +10,11 @@
 #                                                                              #
 # **************************************************************************** #
 
-NAME = serialize
+NAME = id_type
 CC = c++
 FLAGS = -Wall -Wextra -Werror -Wshadow -std=c++98
 
-SRC = main.cpp Serializer.cpp Data.cpp
+SRC = main.cpp Base.cpp utils.cpp
 
 $(NAME): $(SRC)
 	$(CC) $(FLAGS) $(SRC) -o $(NAME)
