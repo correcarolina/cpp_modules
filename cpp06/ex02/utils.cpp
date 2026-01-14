@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.cpp                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/14 12:54:29 by cacorrea          #+#    #+#             */
+/*   Updated: 2026/01/14 15:14:13 by cacorrea         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "utils.hpp"
 
 Base	*generate(void)
 {
-	int     r = rand() % 3;
+	int	r = rand() % 3;
 
 	switch (r)
 	{
@@ -22,11 +34,11 @@ Base	*generate(void)
 
 void	identify(Base* p)
 {
-	if (dynamic_cast<A*>(p) != nullptr)
+	if (dynamic_cast<A*>(p))
 		std::cout << "Identified type: " << CYAN << "A" << RESET << std::endl;
-	else if (dynamic_cast<B*>(p) != nullptr)
+	else if (dynamic_cast<B*>(p))
 		std::cout << "Identified type: " << GREEN << "B" << RESET << std::endl;
-	else if (dynamic_cast<C*>(p) != nullptr)
+	else if (dynamic_cast<C*>(p))
 		std::cout << "Identified type: " << PURPLE << "C" << RESET << std::endl;
 	else
 		std::cout << "Error in identify" << std::endl;

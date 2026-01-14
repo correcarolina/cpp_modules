@@ -6,7 +6,7 @@
 #    By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/16 15:17:12 by cacorrea          #+#    #+#              #
-#    Updated: 2025/12/19 10:56:27 by cacorrea         ###   ########.fr        #
+#    Updated: 2026/01/14 12:29:14 by cacorrea         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME = id_type
 CC = c++
 FLAGS = -Wall -Wextra -Werror -Wshadow -std=c++98
 
-SRC = main.cpp Base.cpp utils.cpp
+SRC = main.cpp Data.cpp Serializer.cpp
 
 $(NAME): $(SRC)
 	$(CC) $(FLAGS) $(SRC) -o $(NAME)

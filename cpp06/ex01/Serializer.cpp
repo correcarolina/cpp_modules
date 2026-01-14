@@ -1,7 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Serializer.cpp                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/14 12:42:05 by cacorrea          #+#    #+#             */
+/*   Updated: 2026/01/14 12:55:23 by cacorrea         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "Serializer.hpp"
-//scopo dell esercizio:
-//Converting a pointer value into an integer type that is guaranteed to be 
-//able to hold it (uintptr_t), and converting it back later
 
 Serializer::Serializer(){}
 

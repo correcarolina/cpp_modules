@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 10:44:25 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/23 13:17:49 by cacorrea         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:56:39 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,9 +152,9 @@ void	ScalarConverter::convertFromInt(const std::string &input)
 void	ScalarConverter::printInt(const long i)
 {
 	if (i > INT_MAX || i < INT_MIN)
-	std::cout << "int:    impossible" << std::endl;
+		std::cout << "int:    impossible" << std::endl;
 	else
-	std::cout << "int:    " << static_cast<int>(i) << std::endl;
+		std::cout << "int:    " << static_cast<int>(i) << std::endl;
 }
 
 void	ScalarConverter::convertFromChar(const std::string &input)
@@ -163,7 +163,7 @@ void	ScalarConverter::convertFromChar(const std::string &input)
 	if (std::isprint(input[0]))
 		std::cout << "'" << input[0] << "'" << std::endl;
 	else
-        std::cout << "Non displayable" << std::endl;
+		std::cout << "Non displayable" << std::endl;
 	std::cout << "int:    " << static_cast<int>(input[0]) << std::endl;
 	printFloat(static_cast<float>(input[0]));
 	printDouble(static_cast<double>(input[0]));
@@ -190,12 +190,20 @@ void ScalarConverter::printChar(const long value)
 void	ScalarConverter::convertFromFloat(const std::string &input)
 {
 	float	f;
-	int		i;
+	long	i;
 
 	f = std::strtof(input.c_str(), NULL);
-	i = static_cast<int>(f);
-	printChar(i);
-	printInt(i);
+	if (std::isinf(f) || std::isnan(f))
+	{
+		std::cout << "char:   impossible" << std::endl;
+		std::cout << "int:    impossible" << std::endl;
+	}
+	else
+	{
+		i = static_cast<long>(f);
+		printChar(i);
+		printInt(i);		
+	}
 	printFloat(f);
 	printDouble(static_cast<double>(f));
 }
@@ -209,12 +217,20 @@ void	ScalarConverter::printFloat(const float f)
 void	ScalarConverter::convertFromDouble(const std::string &input)
 {
 	double	d;
-	int		i;
+	long	i;
 
 	d = std::strtod(input.c_str(), NULL);
-	i = static_cast<int>(d);
-	printChar(i);
-	printInt(i);
+	if (std::isinf(d) || std::isnan(d))
+	{
+		std::cout << "char:   impossible" << std::endl;
+		std::cout << "int:    impossible" << std::endl;
+	}
+	else
+	{
+		i = static_cast<long>(d);
+		printChar(i);
+		printInt(i);
+	}
 	printFloat(static_cast<float>(d));
 	printDouble(d);
 }

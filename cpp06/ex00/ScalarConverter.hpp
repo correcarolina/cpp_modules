@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.hpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cacorrea <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 10:44:51 by cacorrea          #+#    #+#             */
-/*   Updated: 2025/12/19 10:44:53 by cacorrea         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:47:41 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <cctype>//isdigit
 # include <cstdlib>//strtol, strtof, strtod
 # include <climits>
+# include <cmath>
 
 enum lType
 {
@@ -40,7 +41,7 @@ class ScalarConverter
 	
 		static lType	getType(const std::string &input);
 		static lType	getNumericType(const std::string &input);
-        static void		printChar(const long value);
+		static void		printChar(const long value);
 		static void		printInt(const long l);
 		static void		printDouble(const double d);
 		static void		printFloat(const float f);

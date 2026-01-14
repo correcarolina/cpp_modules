@@ -6,7 +6,7 @@
 #    By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/16 15:17:12 by cacorrea          #+#    #+#              #
-#    Updated: 2025/12/19 10:56:27 by cacorrea         ###   ########.fr        #
+#    Updated: 2026/01/14 12:53:05 by cacorrea         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,6 @@ NAME = real_type
 CC = c++
 FLAGS = -Wall -Wextra -Werror -Wshadow -g -std=c++98
 #in mac FLAGS = -Wall -Wextra -Werror -Wshadow -std=c++98 -g -fsanitize=address
-
 
 SRC = main.cpp Base.cpp utils.cpp
 
