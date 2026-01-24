@@ -100,6 +100,15 @@ std::ostream &operator<<(std::ostream &os, Array<T> &a)
 	return (os);
 }
 
+template <typename T>
+std::ostream &operator<<(std::ostream &os, const Array<T> &a)
+{
+	for (unsigned int i = 0; i < a.size(); i++)
+		os << "[" << a[i] << "] ";
+	os << std::endl;
+	return (os);
+}
+
 #endif
 
 
