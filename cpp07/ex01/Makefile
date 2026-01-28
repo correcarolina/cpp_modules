@@ -6,14 +6,13 @@
 #    By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/08 15:17:12 by cacorrea          #+#    #+#              #
-#    Updated: 2026/01/08 10:56:27 by cacorrea         ###   ########.fr        #
+#    Updated: 2026/01/28 12:23:52 by cacorrea         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = iter
 CC = c++
 FLAGS = -Wall -Wextra -Werror -Wshadow -std=c++98
-#in mac FLAGS = -Wall -Wextra -Werror -Wshadow -std=c++98 -g -fsanitize=address
 
 SRC = main.cpp 
 
