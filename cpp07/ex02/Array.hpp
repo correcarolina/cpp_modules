@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   array.hpp                                          :+:      :+:    :+:   */
+/*   Array.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/28 12:24:00 by cacorrea          #+#    #+#             */
-/*   Updated: 2026/01/28 12:24:01 by cacorrea         ###   ########.fr       */
+/*   Updated: 2026/01/29 17:38:33 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,14 @@ class Array
 	
 	public:
 		Array() : _n(0), a(NULL) {}
-
-		Array(unsigned int n) : _n(n), a(new T[n]()){}
+		
+		Array(unsigned int n) : _n(n) 
+		{
+			if (n > 0)
+				a = new T[n]();
+			else
+				a = NULL;
+		}
 		
 		Array(const Array& other) : _n(other._n)
 		{
@@ -69,21 +75,12 @@ class Array
 		{
 			return (_n);
 		}
-
-		class OutOfBoundsException : public std::exception
-		{
-			public:
-				virtual const char* what() const throw()
-				{
-					return ("Index is out of bounds");
-				}
-        };
-
+		
 		// operator [] read and write 
 		T &operator[](unsigned int i)
 		{
 			if (i >= _n)
-				throw OutOfBoundsException();
+				throw std::out_of_range("Index is out of bounds");
 			return (a[i]);
 		}
 
@@ -91,18 +88,11 @@ class Array
 		const T &operator[](unsigned int i) const
 		{
 			if (i >= _n)
-				throw OutOfBoundsException();
+				throw std::out_of_range("Index is out of bounds");
 			return (a[i]);
 		}
 };
 
-/* template <typename T>
-std::ostream &	operator<<(std::ostream &os, Array<T> &obj) {
-    for (unsigned int i = 0; i < obj.size(); ++i) {
-        os << "[" << obj[i] << "] ";
-    }
-    return (os);
-} */
 template <typename T>
 std::ostream &operator<<(std::ostream &os, Array<T> &a)
 {
@@ -122,20 +112,3 @@ std::ostream &operator<<(std::ostream &os, const Array<T> &a)
 }
 
 #endif
-
-
-
-/*Develop a class template Array that contains elements of type T and that implements
-the following behavior and functions:
-• Construction with no parameter: Creates an empty array.
-• Construction with an unsigned int n as a parameter: Creates an array of n elements
-initialized by default.
-Tip: Try to compile int * a = new int(); then display *a.
-• Construction by copy and assignment operator. In both cases, modifying either the
-original array or its copy after copying musn’t affect the other array.
-• You MUST use the operator new[] to allocate memory. Preventive allocation (allocating memory in advance) is forbidden. Your program must never access nonallocated memory.
-• Elements can be accessed through the subscript operator: [ ].
-• When accessing an element with the [ ] operator, if its index is out of bounds, an
-std::exception is thrown.
-• A member function size() that returns the number of elements in the array. This
-member function takes no parameters and must not modify the current instance.*/
