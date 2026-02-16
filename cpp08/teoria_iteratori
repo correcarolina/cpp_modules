@@ -1,0 +1,389 @@
+Risposta breve:
+👉 Non “trovato / non trovato”
+👉 Non un puntatore a int
+
+La scelta più corretta e “standard-like” è:
+
+🔹 Restituire un iteratore
+
+Se il valore è trovato → iteratore al primo elemento trovato
+
+Se non è trovato → iteratore end() del contenitore
+
+Oppure, in alternativa esplicitamente accettata dall’esercizio → lanciare un’eccezione
+
+Perché?
+
+I container STL non restituiscono puntatori (perché non tutti sono contigui).
+
+std::find fa esattamente così: ritorna un iteratore o end().
+
+Restituire solo “trovato / non trovato” sarebbe troppo povero: non permetterebbe di usare il valore trovato.
+
+Quindi, in sintesi
+
+✔️ Stile STL consigliato: iteratore (begin() … end())
+✔️ Alternativa valida: eccezione
+❌ Sconsigliato: int* o semplice booleano
+
+
+🔹 Cos’è un iteratore
+
+Un iteratore è un oggetto che permette di scorrere gli elementi di un contenitore (vector, list, map, ecc.) senza sapere come il contenitore è implementato internamente.
+
+👉 È l’astrazione che rende possibile scrivere algoritmi generici (come find, sort, copy).
+
+🔹 Perché esistono
+
+I container STL sono molto diversi tra loro:
+
+vector → memoria contigua
+
+list → nodi collegati
+
+map → alberi bilanciati
+
+Gli iteratori unificano l’accesso:
+
+“Dammi un modo standard per visitare gli elementi, non importa come li conservi.”
+
+🔹 Cosa rappresenta un iteratore
+
+Concettualmente, un iteratore è:
+
+simile a un puntatore
+
+ma più generale
+
+può rappresentare:
+
+una posizione in un array
+
+un nodo di una lista
+
+un elemento di un albero
+
+⚠️ Non è detto che contenga un indirizzo di memoria reale.
+
+🔹 Operazioni fondamentali
+
+Un iteratore supporta (a seconda del tipo):
+
+dereferenziazione → accedere al valore
+
+incremento → passare all’elemento successivo
+
+confronto → verificare se due iteratori sono uguali
+
+fine contenitore → end() (posizione dopo l’ultimo elemento)
+
+📌 end() non è un elemento valido, è un sentinella.
+
+🔹 Il concetto di begin() e end()
+
+Ogni container STL espone:
+
+begin() → primo elemento
+
+end() → uno oltre l’ultimo
+
+Questo permette cicli e algoritmi generici:
+
+“Lavora da begin() fino a end()”.
+
+🔹 Tipi di iteratori (importante teoria)
+
+Gli iteratori sono classificati per capacità:
+
+Input iterator
+
+	solo lettura
+	una sola passata
+	es. stream
+
+Output iterator
+
+	solo scrittura
+	una sola passata
+
+Forward iterator
+
+	lettura/scrittura
+	multi-pass
+	solo avanti
+
+Bidirectional iterator
+
+	avanti e indietro
+	es. list, map
+
+Random access iterator
+
+	accesso diretto (+, -, distanza)
+	es. vector, deque
+
+📌 Non tutti gli algoritmi funzionano con tutti gli iteratori.
+
+🔹 Perché non usare puntatori
+
+Non tutti i container sono contigui
+
+Un puntatore funzionerebbe solo per vector e array
+
+Gli iteratori permettono:
+
+sicurezza
+
+generalità
+
+compatibilità con STL
+
+🔹 Iteratori e template
+
+Negli esercizi come easyfind:
+
+il tipo del container è template
+
+l’unico modo per restare generici è:
+
+lavorare con iteratori
+
+non assumere nulla sulla struttura interna
+
+🔹 Comportamento standard STL
+
+Gli algoritmi STL:
+
+ritornano iteratori
+
+non lanciano eccezioni se non necessario
+
+usano end() per indicare “non trovato”
+
+👉 Questo è il motivo per cui nel tuo esercizio:
+
+restituire un iteratore è la scelta più “da STL”.
+
+
+Perché non è come int
+
+int è:
+
+un tipo primitivo
+
+uguale ovunque
+
+Un iteratore invece è:
+
+un tipo dipendente dal template
+
+diverso per vector, list, map, ecc.
+
+Per questo non puoi scrivere semplicemente:
+
+“iteratore it;”
+
+Devi sempre specificare di quale container.
+
+🔹 Iteratori e template (punto cruciale)
+
+Nel tuo esercizio:
+
+il container è un template T
+
+quindi il tipo dell’iteratore è dipendente da T
+
+Questo è il motivo per cui gli iteratori:
+
+sembrano “strani” da dichiarare
+
+ma sono perfettamente normali oggetti
+
+🔹 Analogia che chiarisce tutto
+
+Pensa così:
+
+int → tipo semplice
+
+std::string → tipo complesso
+
+T::iterator → tipo annidato dentro un altro tipo
+
+Un iteratore è come:
+
+“Una classe dentro un’altra classe”
+
+🔹 Input iterator: cosa ti serve davvero
+
+Per easyfind ti serve solo che l’iteratore:
+
+possa essere confrontato
+
+possa essere incrementato
+
+possa essere dereferenziato
+
+👉 Esattamente quello che fa un Input Iterator.
+
+Non serve:
+
+accesso casuale
+
+andare indietro
+
+conoscere la distanza
+
+🔹 Frase perfetta da dire all’esame
+
+“Un iteratore è un oggetto il cui tipo è definito dal container;
+si dichiara usando il tipo annidato iterator del container stesso.”
+
+
+What Is a Container Adaptor?
+
+std::stack, std::queue, and std::priority_queue are:
+
+Container adaptors
+
+They adapt an existing container but restrict its interface.
+They hide iterators
+
+std::deque (double-ended queue) is a dynamic array of fixed-size blocks.
+[ block ][ block ][ block ][ block ]
+   |         |         |        |
+ [1 2 3]   [4 5 6]   [7 8 9]  [...]
+
+No pointer per element
+
+Memory allocated in chunks
+
+Supports random access
+
+operator[] is O(1)
+
+Why std::stack Uses deque
+
+Because:
+
+It needs fast push_back
+
+It needs fast pop_back
+
+It doesn’t need contiguous memory
+
+It doesn’t need pointer overhead
+
+deque gives the best balance.
+
+1. Array (Vettori statici)
+
+L'array è la struttura più semplice: una sequenza di elementi dello stesso tipo memorizzati in posizioni di memoria contigue.
+
+    Caratteristica: La dimensione va definita all'inizio e non può cambiare.
+
+    Punto di forza: Accesso istantaneo a qualsiasi elemento tramite indice.
+
+    Esempio: int numeri[5] = {10, 20, 30, 40, 50};
+
+2. Vector (std::vector)
+
+È la versione "potenziata" dell'array ed è lo standard de facto in C++.
+
+    Caratteristica: È dinamico, ovvero si ridimensiona automaticamente quando aggiungi nuovi elementi.
+
+    Punto di forza: Flessibilità unita a una velocità quasi identica all'array.
+
+3. Liste concatenate (std::list)
+
+A differenza degli array, gli elementi di una lista non sono vicini in memoria, ma ogni elemento "punta" a quello successivo.
+
+    Caratteristica: Inserire o eliminare un elemento in mezzo alla lista è velocissimo.
+
+    Punto debole: Per trovare il decimo elemento, devi scorrere i primi nove (non c'è accesso diretto tramite indice).
+
+4. Stack (Pila) e Queue (Coda)
+
+Queste strutture servono a gestire l'ordine di elaborazione:
+
+    Stack (LIFO - Last In, First Out): Come una pila di piatti; l'ultimo che metti è il primo che togli.
+
+    Queue (FIFO - First In, First Out): Come la fila alla cassa; il primo che arriva è il primo a essere servito.
+
+5. Map (std::map / std::unordered_map)
+
+Immaginale come un dizionario o una rubrica telefonica.
+
+    Caratteristica: Memorizzano coppie Chiave-Valore (es. Nome -> Numero di telefono).
+
+    Punto di forza: Ricerca rapidissima basata sulla chiave invece che sulla posizione.
+
+
+template <typename InputIterator>
+void Span::addNumbers(InputIterator begin, InputIterator end)
+{
+    for (; begin != end; ++begin)
+    {
+        if (vec.size() >= _maxSize)
+            throw std::out_of_range("No space left in Span");
+        vec.push_back(*begin);
+    }
+}
+template <typename InputIterator>
+void Span::addNumbers(InputIterator begin, InputIterator end)
+{
+    while (begin != end)
+    {
+        if (vec.size() >= _maxSize)
+            throw std::out_of_range("No space left in Span");
+        vec.push_back(*begin);
+        ++begin;
+    }
+}
+
+
+“fill your Span using a range of iterators … Implement a member function to add multiple numbers to your Span in a single call.”
+
+Key points:
+
+They want a single function that can insert a range of numbers, not thousands of individual addNumber() calls.
+
+The function should accept iterators, not a container type specifically.
+
+You don’t need to use any special vector functions like vec.range — that doesn’t exist in C++.
+
+InputIterator can be any iterator: vector, list, array, etc.
+
+Works for ranges of any container
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
