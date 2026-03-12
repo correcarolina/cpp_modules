@@ -1,0 +1,4 @@
+ex00 map	because is sorted by key
+ex01 stak	because for Reverse Polish Notation is natural to use a LIFO struct: stack
+ex02 vector for random access
+ and dequeu for time comparison
