@@ -6,30 +6,100 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 13:19:17 by cacorrea          #+#    #+#             */
-/*   Updated: 2026/03/12 17:57:56 by cacorrea         ###   ########.fr       */
+/*   Updated: 2026/03/20 20:22:35 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "RPN.hpp"
+#include "PmergeMe.hpp"
+#include <ctime>
+#include <climits>
+#include <iomanip>
+
+static int	fill_vector(int ac, char **av, std::vector<int>& input)
+{
+	long	n;
+	char	*endptr;
+	
+	for (int j = 1; j < ac; j++)
+	{
+		if (av[j][0] == '\0')
+			return (1);
+		for (int i = 0; av[j][i]; i++)
+		{
+			if (!std::isdigit(av[j][i]))
+				return (1);
+		}
+		n = std::strtol(av[j], &endptr, 10);
+		if (n > INT_MAX)
+			return (1);
+		input.push_back(static_cast<int>(n));
+	}
+	return (0);
+}
+
+/* static void print_gigant(const std::vector<int>& vec)
+{
+	for (int i = 0; i < 6; i++)
+	{
+		std::cout << vec[i] << " ";
+	}
+	std::cout << "[...]" << " ";
+	for (int i = vec.size() - 6; i < vec.size(); i++)
+	{
+		std::cout << vec[i] << " ";
+	}
+} */
+
+static void	printing(const std::vector<int>& input, const std::vector<int>& v, double time_v, double time_d)
+{
+	std::cout << "Sequence before sorting: ";
+	for (size_t i = 0; i < input.size(); i++)
+	{
+		std::cout << input[i] << " ";
+	}
+	std::cout << std::endl << "Sequence after sorting: ";
+	for (size_t i = 0; i < v.size(); i++)
+	{
+		std::cout << v[i] << " ";
+	}
+	std::cout << std::endl << "Time to process a range of " 
+			<< std::setw(8) << input.size() << " elements with std::vector: "
+			<< time_v << " us" << std::endl;
+	std::cout << std::endl << "Time to process a range of " 
+			<< std::setw(8) << input.size() << " elements with std::deque:  "
+			<< time_d << " us" << std::endl;	
+}
 
 int	main(int ac, char** av)
 {
-	if (ac != 2)
+	std::vector<int>	input;
+		
+	if (ac < 2)
 	{
-		std::cerr << "Error: use: ./RPN \"expression\"" << std::endl;
+		std::cerr << "Error: use: ./PmergeMe <positive integer sequence>" << std::endl;
+		return (1);
+	}	
+	if (fill_vector(ac, av, input) == 1)
+	{
+		std::cerr << "Error: bad input" << std::endl;
 		return (1);
 	}
 	
-	RPN	rpn;
+	std::clock_t start = std::clock();
+	//copia del input in un vector
+	std::vector<int>	v(input);
 	
-	try
-	{
-		std::cout << rpn.calculate(av[1]) << std::endl;
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << "Error: " << e.what() << std::endl;
-		return (1);
-	}
+	//PmergeMe::sortVector(&v);
+	std::clock_t end = std::clock();
+	double time_v = (double)(end - start) / CLOCKS_PER_SEC;
+	
+	start = std::clock();
+	// copia del input in un deque
+	std::deque<int>		d(input.begin(), input.end());
+	//PmergeMe::sortDeque(&d);
+	end = std::clock();
+	double time_d = (double)(end - start) / CLOCKS_PER_SEC;
+	
+	printing(input, v, (time_v * 1e6), (time_d * 1e6));
 	return (0);
 }

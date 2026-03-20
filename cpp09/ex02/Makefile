@@ -6,15 +6,15 @@
 #    By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/02 17:08:12 by cacorrea          #+#    #+#              #
-#    Updated: 2026/03/12 17:56:07 by cacorrea         ###   ########.fr        #
+#    Updated: 2026/03/17 12:41:20 by cacorrea         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = RPN
+NAME = PmergeMe
 CC = c++
 FLAGS = -Wall -Wextra -Werror -Wshadow -std=c++98
 
-SRC = main.cpp RPN.cpp
+SRC = main.cpp PmergeMe.cpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
@@ -38,3 +38,5 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+		void sortVector(std::vector<int>& vec);
+		void sortDeque(std::deque<int>& deq);
