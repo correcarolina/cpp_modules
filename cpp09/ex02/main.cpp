@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 13:19:17 by cacorrea          #+#    #+#             */
-/*   Updated: 2026/03/20 20:22:35 by cacorrea         ###   ########.fr       */
+/*   Updated: 2026/03/23 18:44:08 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,10 @@ static void	printing(const std::vector<int>& input, const std::vector<int>& v, d
 			<< time_d << " us" << std::endl;	
 }
 
+
+
+
+
 int	main(int ac, char** av)
 {
 	std::vector<int>	input;
@@ -103,3 +107,14 @@ int	main(int ac, char** av)
 	printing(input, v, (time_v * 1e6), (time_d * 1e6));
 	return (0);
 }
+
+/* 1. Generate a small array of Jacobsthal numbers 
+(you won't need many for 3000 elements; J14​ is already 5461).
+
+2. Determine which pi​ to pick based on the sequence.
+
+3. Calculate the search range: When inserting pi​, you only need to search 
+the Main Chain up to the position of its paired "larger" element si​.
+
+4. Execute std::lower_bound (which is a binary search) within that specific 
+range and insert the element. */
