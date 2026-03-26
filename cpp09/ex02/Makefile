@@ -6,7 +6,7 @@
 #    By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/02 17:08:12 by cacorrea          #+#    #+#              #
-#    Updated: 2026/03/17 12:41:20 by cacorrea         ###   ########.fr        #
+#    Updated: 2026/03/26 11:33:23 by cacorrea         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,5 +38,5 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-		void sortVector(std::vector<int>& vec);
-		void sortDeque(std::deque<int>& deq);
+#		void sortVector(std::vector<int>& vec);
+#		void sortDeque(std::deque<int>& deq);

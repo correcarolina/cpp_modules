@@ -6,7 +6,7 @@
 /*   By: cacorrea <cacorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/17 12:44:02 by cacorrea          #+#    #+#             */
-/*   Updated: 2026/03/24 17:19:27 by cacorrea         ###   ########.fr       */
+/*   Updated: 2026/03/26 10:40:05 by cacorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	PmergeMe::makePairs(const std::vector<int>& v, std::vector<PmergeMe::Node>&
 			nd.big = v[i + 1];
 			nd.small = v[i];
 		}
-		nd.index = i / 2;
+		nd.pos = i / 2;
 		pairs.push_back(nd);
 	}
 	
@@ -55,7 +55,7 @@ void	PmergeMe::solve(std::vector<PmergeMe::Node>& pairs)
 			n.big = pairs[i + 1].big;
 			n.small = pairs[i].big;
 		}
-		n.index = i / 2;
+		n.pos = i / 2;
 		a.push_back(n);
 	}
 	solve(a);
@@ -76,10 +76,10 @@ std::vector<size_t>	PmergeMe::Jacobsthal(size_t size)
 	return (jacob);
 }
 
-void		PmergeMe::setIndex(std::vector<PmergeMe::Node>& pairs, size_t first)
+void		PmergeMe::updatePos(std::vector<PmergeMe::Node>& pairs, size_t first)
 {
 	for (size_t i = first; i < pairs.size(); i++)
-		pairs[i].index++;
+		pairs[i].pos++;
 }
 
 
@@ -105,7 +105,7 @@ void	PmergeMe::sortVector(std::vector<int>& v)
 	mainChain.push_back(pairs[0].small);
 	for (size_t i = 0; i < pairs.size(); i++)
 		mainChain.push_back(pairs[i].big);
-	setIndex(pairs, 1);
+	updatePos(pairs, 1);
 	jacob = Jacobsthal(pairs.size());
 	size_t lastJacob = 1;
 	for (Jit = jacob.begin(); Jit != jacob.end(); ++Jit)
@@ -116,10 +116,10 @@ void	PmergeMe::sortVector(std::vector<int>& v)
 		for (size_t i = currentJacob; i > lastJacob; --i)
 		{
 			int	value = pairs[i - 1].small;
-			size_t j = pairs[i - 1].index;
+			size_t j = pairs[i - 1].pos;
 			it = std::lower_bound(mainChain.begin(), mainChain.begin() + j, value);
 			mainChain.insert(it, value);
-			setIndex(pairs, it - mainChain.begin());
+			updatePos(pairs, it - mainChain.begin());
 		}
 		lastJacob = currentJacob;
 	}
